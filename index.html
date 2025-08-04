@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Orçamento Interativa - CONSTRUALTA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Modern Navy and Orange -->
+    <!-- Application Structure Plan: A dashboard layout was chosen to provide a high-level overview and detailed exploration simultaneously. It features a main header, a central navigation menu acting as a filter, an interactive chart for cost distribution, and a detailed card-based view for specific items. This structure allows the user to grasp the overall project scope and costs at a glance, then drill down into specific categories of interest without being overwhelmed by a single, long table. This enhances usability and understanding of the budget's complexity. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Budget breakdown by chapter. Goal: Show cost distribution. Viz: Donut Chart (Chart.js/Canvas). Interaction: Tooltips on hover. Justification: Excellent for showing part-to-whole relationships, making it instantly clear which work categories have the most significant financial impact.
+        - Report Info: Detailed work items per chapter. Goal: Present scope and cost clearly. Viz: Styled HTML cards. Interaction: Filtered display based on navigation selection. Justification: Cards are more readable and less intimidating than a dense data table, breaking down information into digestible chunks.
+        - Report Info: Value-added features (e.g., security doors, insulation). Goal: Highlight quality. Viz: Icons (Unicode characters) within cards. Justification: Visually flags premium components, reinforcing the value proposition beyond just the cost.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* white */
+        }
+        .text-navy {
+            color: #0a2342;
+        }
+        .bg-navy {
+            background-color: #0a2342;
+        }
+        .text-orange {
+            color: #f97316;
+        }
+        .bg-orange {
+            background-color: #f97316;
+        }
+        .border-orange {
+            border-color: #f97316;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .nav-button.active {
+            background-color: #f97316;
+            color: #ffffff;
+            font-weight: 600;
+            border-color: #f97316;
+        }
+        .nav-button:not(.active):hover {
+            background-color: #ffedd5;
+            border-color: #fdba74;
+        }
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            border-radius: 0.75rem;
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .fotocolagem {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+            display: block;
+            margin: 30px auto;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <img src="https://www.construalta.pt/wp-content/uploads/2022/02/logo-temp.png" alt="Logo Construalta - Construção de Edifícios" class="mx-auto mb-6 w-64 md:w-72">
+            <h1 class="text-3xl md:text-4xl font-bold text-navy">Proposta Técnica Interativa</h1>
+            <p class="text-lg text-slate-600 mt-2">Projeto: Intervenções Interiores e Exteriores | Av. Alberto Sampaio, Viseu</p>
+            <p class="text-md text-slate-500">Cliente: Luís Barbosa</p>
+        </header>
+
+        <div class="mb-8 bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-navy text-center mb-4">Visão Geral do Projeto</h2>
+            <img class="fotocolagem" src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/392f4f16-e205-401e-a259-cef622b2ac16.png" alt="Fotocolagem de interiores" />
+        </div>
+
+        <div class="mb-8 bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-navy text-center mb-4">Proposta 0032.2025</h2>
+            <div class="w-full h-[600px] md:h-[750px] rounded-lg overflow-hidden border border-slate-200">
+                <iframe src="https://drive.google.com/file/d/1CKolk0GO_2L-nPB--XSwo6V4r_WaRPzE/preview" class="w-full h-full" style="border:0;" allowfullscreen=""></iframe>
+            </div>
+        </div>
+
+        <div class="mb-8 bg-white rounded-xl shadow-lg p-6">
+             <h2 class="text-xl font-bold text-navy text-center mb-4">Localização da Obra</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!4v1754326864333!6m8!1m7!1sSa3WZuMNyCsolCq2s0LHGg!2m2!1d40.65749940059398!2d-7.915851973753915!3f250.02!4f11.980000000000004!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+        <div class="mb-8 bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-navy text-center mb-4">Apresentação Áudio da Proposta</h2>
+            <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2147808705&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/marcelo-bezerra-33952854" title="Marcelo Bezerra" target="_blank" style="color: #cccccc; text-decoration: none;">Marcelo Bezerra</a> · <a href="https://soundcloud.com/marcelo-bezerra-33952854/apresentacao-proposta-00322025-construalta" title="Apresentação Proposta 0032.2025 - CONSTRUALTA" target="_blank" style="color: #cccccc; text-decoration: none;">Apresentação Proposta 0032.2025 - CONSTRUALTA</a></div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-navy">Análise de Custos por Categoria</h2>
+                <p class="text-slate-600 mt-1">Selecione uma categoria para explorar os detalhes.</p>
+            </div>
+            
+            <nav id="navigation" class="flex flex-wrap justify-center gap-2 mb-8">
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+                <div class="lg:col-span-2">
+                    <div class="chart-container">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+                <div id="details-container" class="lg:col-span-3 space-y-4">
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-8 bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-navy text-center mb-4">Proposta de Mobiliário Planejado para Cozinha</h2>
+            <div class="w-full h-[600px] md:h-[750px] rounded-lg overflow-hidden border border-slate-200">
+                <iframe src="https://drive.google.com/file/d/18WaVmNdxJ7vCIosbxOYmJlWQeVqm-2b2/preview" class="w-full h-full" style="border:0;" allowfullscreen=""></iframe>
+            </div>
+        </div>
+
+        <footer class="text-center mt-12">
+            <p class="text-slate-600">Proposta apresentada por <span class="font-bold text-navy">CONSTRUALTA</span></p>
+            <p class="text-sm text-slate-400 mt-1">Data da Proposta: 4 de Agosto de 2025</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const budgetData = [
+                {
+                    chapter: "Trabalhos preparatórios",
+                    total: 8000.00,
+                    items: [
+                        { description: "Montagem, desmontagem e exploração de estaleiro, incluindo grua, acessos, vedações, eletricidade, manutenção e implementação do Plano de Segurança e Saúde.", quantity: 1, unit: "vg", total: 6000.00 },
+                        { description: "Gestão Técnica Qualificada - Supervisão por técnico qualificado da alteração estrutural na zona de acesso ao piso superior.", quantity: 1, unit: "vg", total: 2000.00, valueAdd: "🛡️ Supervisão Especializada" }
+                    ]
+                },
+                {
+                    chapter: "Demolições",
+                    total: 8955.00,
+                    items: [
+                        { description: "Demolição de paredes interiores, remoção de louças sanitárias e portas divisórias.", quantity: 1, unit: "vg", total: 3000.00 },
+                        { description: "Corte de 1 árvore de grande porte e 1 de médio porte no terraço.", quantity: 1, unit: "vg", total: 1955.00 },
+                        { description: "Remoção de rodapé e pavimento existentes em madeira, incluindo escadaria.", quantity: 1, unit: "vg", total: 4000.00 }
+                    ]
+                },
+                {
+                    chapter: "Paredes",
+                    total: 2366.05,
+                    items: [
+                        { description: "Parede divisória em gesso cartonado hidrófugo (zonas húmidas) com isolamento em lã mineral de 60mm.", quantity: 27.39, unit: "m2", total: 1275.55, valueAdd: "💧 Proteção Anti-Humidade" },
+                        { description: "Parede divisória em gesso cartonado (zonas secas) com isolamento em lã mineral de 40mm.", quantity: 25.24, unit: "m2", total: 1090.50, valueAdd: "🔊 Conforto Acústico" }
+                    ]
+                },
+                {
+                    chapter: "Manutenção Preventiva",
+                    total: 866.00,
+                    items: [
+                        { description: "Limpeza mecânica de fachada do terraço com jato de água à pressão.", quantity: 173.20, unit: "m2", total: 866.00 }
+                    ]
+                },
+                {
+                    chapter: "Infraestruturas Interiores",
+                    total: 28196.60,
+                    items: [
+                        { description: "Substituição e instalação de redes de esgoto e água (5 WCs, 2 Cozinhas, 1 Lavandaria), incluindo 2 termoacumuladores.", quantity: 1, unit: "vg", total: 10500.00, valueAdd: "🔧 Fiabilidade a Longo Prazo" },
+                        { description: "Instalação elétrica e ITED para 2 apartamentos (57 tomadas, 30 luzes, 10 rede Cat.6), incluindo certificados.", quantity: 1, unit: "vg", total: 15800.00, valueAdd: "⚡ Infraestrutura Certificada" },
+                        { description: "Fornecimento e montagem de 3 ventiladores para WCs sem janela.", quantity: 3, unit: "un", total: 396.60 },
+                        { description: "Abertura e fecho de roços para passagem de infraestruturas.", quantity: 1, unit: "vg", total: 1500.00 }
+                    ]
+                },
+                {
+                    chapter: "Revestimentos",
+                    total: 16821.70,
+                    items: [
+                        { description: "Regularização de piso com argamassa para receber pavimento final.", quantity: 133.70, unit: "m2", total: 5348.00 },
+                        { description: "Pavimento flutuante vinílico (até 25€/m2).", quantity: 119.18, unit: "m2", total: 5243.92, valueAdd: "✨ Acabamento Moderno" },
+                        { description: "Assentamento de pavimento cerâmico em escadarias (até 20€/m2).", quantity: 9.95, unit: "m2", total: 487.55 },
+                        { description: "Rodapé em madeira lacada a branco.", quantity: 97.40, unit: "ml", total: 1022.70 },
+                        { description: "Revestimento cerâmico de paredes (até 20€/m2).", quantity: 96.32, unit: "m2", total: 4719.53 }
+                    ]
+                },
+                {
+                    chapter: "Pinturas",
+                    total: 9315.25,
+                    items: [
+                        { description: "Pintura geral de paredes e tetos interiores com tratamento de fissuras.", quantity: 460.66, unit: "m2", total: 7785.22 },
+                        { description: "Pintura de paredes exteriores do terraço.", quantity: 90.53, unit: "m2", total: 1530.02 }
+                    ]
+                },
+                {
+                    chapter: "Carpintarias",
+                    total: 31757.60,
+                    items: [
+                        { description: "Portas de batente interiores lacadas a branco (7 un.).", quantity: 7, unit: "un", total: 3570.00 },
+                        { description: "Portas de correr interiores lacadas a branco (2 un.).", quantity: 2, unit: "un", total: 1500.00 },
+                        { description: "Roupeiros por medida lacados a branco (6 un.).", quantity: 1, unit: "vg", total: 12737.60 },
+                        { description: "Cozinhas por medida com tampos e eletrodomésticos (2 un.).", quantity: 2, unit: "vg", total: 12000.00 },
+                        { description: "Portas de entrada blindadas, corta-fogo e acústicas (37dB).", quantity: 2, unit: "un", total: 1950.00, valueAdd: "🔒 Segurança Reforçada" }
+                    ]
+                },
+                {
+                    chapter: "Serralharias",
+                    total: 1199.97,
+                    items: [
+                        { description: "Afinação e ajuste de caixilharia de alumínio existente (10 vãos).", quantity: 1, unit: "vg", total: 1199.97, valueAdd: "💡 Otimização Inteligente" }
+                    ]
+                },
+                {
+                    chapter: "Equipamento Sanitário",
+                    total: 8340.00,
+                    items: [
+                        { description: "Móveis de lavatório completos com espelho e torneira (4 un.).", quantity: 4, unit: "un", total: 2100.00 },
+                        { description: "Sanitas completas com tampo e tanque (4 un.).", quantity: 4, unit: "un", total: 2240.00 },
+                        { description: "Bases de duche com resguardo e torneira (4 un.).", quantity: 4, unit: "un", total: 4000.00 }
+                    ]
+                }
+            ];
+
+            const navigationContainer = document.getElementById('navigation');
+            const detailsContainer = document.getElementById('details-container');
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            let budgetChart;
+
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(value);
+            }
+
+            function renderNavigation() {
+                const overviewButton = document.createElement('button');
+                overviewButton.textContent = 'Visão Geral';
+                overviewButton.className = 'nav-button px-4 py-2 text-sm font-medium rounded-md text-slate-700 bg-slate-100 active';
+                overviewButton.addEventListener('click', () => {
+                    setActiveButton(overviewButton);
+                    renderDetails(-1);
+                });
+                navigationContainer.appendChild(overviewButton);
+
+                budgetData.forEach((cat, index) => {
+                    const button = document.createElement('button');
+                    button.textContent = cat.chapter;
+                    button.className = 'nav-button px-4 py-2 text-sm font-medium rounded-md text-slate-700 bg-slate-100';
+                    button.addEventListener('click', () => {
+                        setActiveButton(button);
+                        renderDetails(index);
+                    });
+                    navigationContainer.appendChild(button);
+                });
+            }
+
+            function setActiveButton(activeBtn) {
+                document.querySelectorAll('.nav-button').forEach(btn => btn.classList.remove('active'));
+                activeBtn.classList.add('active');
+            }
+
+            function renderDetails(chapterIndex) {
+                detailsContainer.innerHTML = '';
+                let itemsToShow = [];
+
+                if (chapterIndex === -1) {
+                    const overviewCard = document.createElement('div');
+                    overviewCard.className = 'bg-orange-50 border-l-4 border-orange-400 text-orange-800 p-6 rounded-lg shadow-sm';
+                    overviewCard.innerHTML = `
+                        <h3 class="text-xl font-bold mb-2 text-navy">Bem-vindo à sua Proposta Interativa</h3>
+                        <p class="text-base">Esta ferramenta foi desenhada para lhe dar uma visão clara e transparente sobre o investimento no seu projeto.</p>
+                        <p class="mt-4">Utilize os botões acima para navegar pelas diferentes categorias de trabalho e ver a distribuição de custos no gráfico ao lado.</p>
+                        <p class="mt-2">Cada categoria detalha os trabalhos propostos, destacando as mais-valias que garantem a qualidade, segurança e durabilidade da intervenção.</p>
+                    `;
+                    detailsContainer.appendChild(overviewCard);
+                    return;
+                }
+
+                itemsToShow = budgetData[chapterIndex].items;
+
+                itemsToShow.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white p-5 rounded-lg border border-slate-200 shadow-sm';
+                    card.innerHTML = `
+                        <p class="text-slate-800 font-medium">${item.description}</p>
+                        ${item.valueAdd ? `<p class="mt-2 text-sm font-semibold text-green-800 bg-green-100 inline-block px-2 py-1 rounded">${item.valueAdd}</p>` : ''}
+                        <div class="flex justify-between items-end mt-4 pt-4 border-t border-slate-100">
+                            <span class="text-sm text-slate-500">${item.quantity} ${item.unit}</span>
+                            <span class="text-lg font-bold text-navy">${formatCurrency(item.total)}</span>
+                        </div>
+                    `;
+                    detailsContainer.appendChild(card);
+                });
+            }
+
+            function renderChart() {
+                const labels = budgetData.map(cat => cat.chapter);
+                const data = budgetData.map(cat => cat.total);
+
+                const chartColors = [
+                    '#0a2342', '#f97316', '#1e3a8a', '#fb923c', '#00152b', '#ea580c', '#3a5a93', '#fdba74', '#64748b', '#f59e0b'
+                ];
+
+                budgetChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels.map(label => label.length > 20 ? label.substring(0, 18) + '...' : label),
+                        datasets: [{
+                            label: 'Custo por Categoria',
+                            data: data,
+                            backgroundColor: chartColors,
+                            borderColor: '#ffffff',
+                            borderWidth: 4,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false,
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.chart.data.labels[context.dataIndex] || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        const value = context.raw;
+                                        label += formatCurrency(value);
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        cutout: '60%'
+                    }
+                });
+            }
+
+            renderNavigation();
+            renderChart();
+            renderDetails(-1); 
+        });
+    </script>
+</body>
+</html>
